@@ -83,3 +83,23 @@ WHERE id=3;
 
 -- Ajouter un nouvel article en l'associant à une catégorie existante.
 
+INSERT INTO article(reference,nom,description,prix,quantite,date_creation,categorie_id) VALUES
+('GAM-005','PS5','la console de sony playsattion 5',420,10,NOW(),5);
+
+-- Consulter les informations d'un article par son identifiant.
+
+SELECT * FROM article
+WHERE id=28;
+
+-- Modifier les informations, le prix, la quantité ou la catégorie d'un article.
+
+UPDATE article
+SET prix=4200, quantite=20
+WHERE id=33;
+
+-- Supprimer un article à partir de son identifiant.
+
+DELETE FROM article
+WHERE id=29;
+
+-- Requêtes de consultation des données
