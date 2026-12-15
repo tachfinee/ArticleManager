@@ -16,7 +16,7 @@ CREATE TABLE article(
     nom VARCHAR(200) NOT NULL UNIQUE,
     description VARCHAR(200),
     prix INT NOT NULL CHECK (prix > 0),
-    quantite INT NOT NULL CHECK (quantite > 0),
+    quantite INT NOT NULL CHECK (quantite >= 0),
     date_creation DATE NOT NULL,
     categorie_id INT NOT NULL,
     FOREIGN KEY (categorie_id) REFERENCES categorie(id)
@@ -35,20 +35,14 @@ CREATE TABLE article(
     INSERT INTO article (reference,nom,description,prix,quantite,date_creation,categorie_id)
     VALUES ('ELEC-001','Smartphone Pro X', 'Écran OLED 6.5 pouces, 128 Go de stockage, 5G', 4500.00, 15, NOW(),1),
 ('ELEC-002','Écouteurs Sans Fil ANC', 'Réduction de bruit active et autonomie de 24h', 650.00, 30, NOW(),1),
-('ELEC-003','Montre Connectée Fit', 'Suivi cardiaque, GPS intégré et étanche IP68', 890.00, 20, NOW(),1),
+('ELEC-003','Montre Connectée Fit', 'Suivi cardiaque, GPS intégré et étanche IP68', 890.00, 0, NOW(),1),
 ('ELEC-004','Batterie Externe 20000mAh', 'Charge rapide USB-C pour téléphone et tablette', 320.00, 40, NOW(),1),
 
 
-('VET-001','T-shirt Coton Bio Blanc', 'Coupe classique 100% coton respirant', 150.00, 50, NOW(),2),
+('VET-001','T-shirt Coton Bio Blanc', 'Coupe classique 100% coton respirant', 150.00, 0, NOW(),2),
 ('VET-002','Veste en Jean Bleu', 'Veste décontractée avec poches boutonnées', 420.00, 25, NOW(),2),
 ('VET-003','Baskets Urbaines Noires', 'Semelle amortissante légère pour usage quotidien', 550.00, 18, NOW(),2),
 ('VET-004','Sweat à Capuche Gris', 'Intérieur polaire doux avec poche kangourou', 300.00, 35, NOW(),2),
-
-
-('DECO-001','Lampe de Bureau LED', 'Éclairage réglable avec bras articulé en métal', 240.00, 22, NOW(),3),
-('DECO-002','Étagère Murale Bois', 'Support flottant en chêne massif 80 cm', 190.00, 30, NOW(),3),
-('DECO-003','Vase Céramique Minimaliste', 'Finition mate blanc cassé pour salon', 130.00, 28, NOW(), 3),
-('DECO-004','Table Basse Scandinave', 'Plateau blanc et pieds en bois naturel', 950.00, 10, NOW(), 3),
 
 
 ('SPO-001','Tapis de Yoga Antidérapant', 'Épaisseur 6mm avec sangle de transport', 180.00, 45, NOW(), 4),
@@ -57,7 +51,35 @@ CREATE TABLE article(
 ('SPO-004','Sac de Sport 40L', 'Compartiment chaussures séparé et tissu imperméable', 310.00, 25, NOW(), 4),
 
 
-('GAM-001','Manette Sans Fil Pro', 'Double vibration et batterie rechargeable USB-C', 580.00, 20, NOW(), 5),
+('GAM-001','Manette Sans Fil Pro', 'Double vibration et batterie rechargeable USB-C', 580.00, 0, NOW(), 5),
 ('GAM-002','Clavier Mécanique RGB', 'Switchs rouges silencieux et rétroéclairage personnalisable', 720.00, 14, NOW(), 5),
 ('GAM-003','Souris Gamer 16000 DPI', 'Capteur optique haute précision et poids plume', 390.00, 25, NOW(), 5),
 ('GAM-004','Casque Gaming Surround 7.1', 'Microphone antibruit rétractable et coussinets confort', 490.00, 18, NOW(), 5);
+
+-- Gestion des catégories (CRUD)
+
+
+-- Ajouter une nouvelle catégorie.
+INSERT INTO categorie (nom,description) VALUES
+    ('librairie','livres, mangas, bd etc');
+
+-- Consulter les informations d'une catégorie par son identifiant.
+
+
+SELECT * FROM categorie
+WHERE id = 2;
+
+-- Modifier le nom et la description d'une catégorie.
+UPDATE categorie
+SET nom='jeu video', description='les jeu video de touts les consoles'
+WHERE id=5;
+
+-- Supprimer une catégorie ne contenant aucun article.
+
+DELETE FROM categorie
+WHERE id=3;
+
+-- Gestion des articles (CRUD)
+
+-- Ajouter un nouvel article en l'associant à une catégorie existante.
+
