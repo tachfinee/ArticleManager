@@ -12,11 +12,12 @@ CREATE TABLE categorie(
 
 CREATE TABLE article(
     id INT PRIMARY KEY AUTO_INCREMENT,
-    reference VARCHAR(255) NOT NULL UNIQUE,
-    nom VARCHAR(255) NOT NULL,
-    description VARCHAR(255),
-    prix INT NOT NULL,
-    quantite INT NOT NULL,
+    reference VARCHAR(200) NOT NULL UNIQUE,
+    nom VARCHAR(200) NOT NULL UNIQUE,
+    description VARCHAR(200),
+    prix INT NOT NULL CHECK (prix > 0),
+    quantite INT NOT NULL CHECK (quantite > 0),
     date_creation DATE NOT NULL,
     categorie_id INT NOT NULL,
-    FOREIGN KEY (categorie_id) REFERENCES categorie(id) );
+    FOREIGN KEY (categorie_id) REFERENCES categorie(id)
+    );
