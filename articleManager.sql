@@ -165,7 +165,7 @@ GROUP BY categorie.nom;
 -- Afficher les catégories contenant plus de 3 articles.
 
 
-SELECT categorie.nom
+SELECT COUNT(article.id) AS nombre_articles,categorie.nom
 FROM categorie
 INNER JOIN article ON article.categorie_id=categorie.id
 GROUP BY categorie.id
