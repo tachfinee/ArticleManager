@@ -103,3 +103,47 @@ DELETE FROM article
 WHERE id=29;
 
 -- Requêtes de consultation des données
+
+
+-- Afficher tous les articles avec le nom de leur catégorie.
+
+SELECT article.nom AS nom_article , categorie.nom AS nom_categorie
+FROM article
+INNER JOIN categorie ON article.categorie_id=categorie.id;
+
+-- Afficher les articles appartenant à une catégorie donnée.
+
+SELECT * FROM article 
+WHERE categorie_id = (SELECT id FROM categorie
+                        WHERE nom="electronique"    
+                    );
+
+-- Afficher les articles dont le prix est compris entre 100 et 500 DH.
+
+SELECT * FROM article
+WHERE prix BETWEEN 100 AND 500;
+
+-- Afficher les articles en rupture de stock.
+
+SELECT * FROM article
+WHERE quantite=0;
+
+-- Afficher les articles dont le nom contient un mot-clé donné.
+
+SELECT * FROM article
+WHERE nom LIKE '%sport%';
+
+-- Afficher les 5 articles les plus chers par ordre décroissant.
+
+SELECT * FROM article
+ORDER BY prix DESC
+LIMIT 5;
+
+-- Afficher le nombre total d'articles pour chaque catégorie, y compris les catégories vides.
+
+
+SELECT count(article.id), categorie.nom FROM article
+RIGHT JOIN categorie ON article.categorie_id=categorie.id
+GROUP BY categorie.id;
+
+
