@@ -15,7 +15,7 @@ CREATE TABLE article(
     reference VARCHAR(200) NOT NULL UNIQUE,
     nom VARCHAR(200) NOT NULL UNIQUE,
     description VARCHAR(200),
-    prix INT NOT NULL CHECK (prix > 0),
+    prix INT NOT NULL CHECK (prix >= 0),
     quantite INT NOT NULL CHECK (quantite >= 0),
     date_creation DATE NOT NULL,
     categorie_id INT NOT NULL,
@@ -146,4 +146,27 @@ SELECT count(article.id), categorie.nom FROM article
 RIGHT JOIN categorie ON article.categorie_id=categorie.id
 GROUP BY categorie.id;
 
+-- Afficher le prix moyen des articles pour chaque catégorie.
 
+SELECT AVG(article.prix),categorie.nom
+    FROM article
+    INNER JOIN categorie ON article.categorie_id=categorie.id
+    GROUP BY categorie.nom;
+
+
+-- Afficher la valeur totale du stock pour chaque catégorie (prix unitaire multiplié par la quantité).
+
+
+SELECT SUM(prix*quantite) AS valeur_totale, categorie.nom
+FROM article
+INNER JOIN categorie ON article.categorie_id=categorie.id
+GROUP BY categorie.nom;
+
+-- Afficher les catégories contenant plus de 3 articles.
+
+
+SELECT categorie.nom
+FROM categorie
+INNER JOIN article ON article.categorie_id=categorie.id
+GROUP BY categorie.id
+HAVING COUNT(article.id) > 3;
